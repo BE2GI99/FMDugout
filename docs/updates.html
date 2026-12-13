@@ -1,42 +1,58 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FMDugout — Updates</title>
-<meta name="description" content="Free launcher and editor for Football Manager 27 on Mac. FM27 맥용 무료 런처 · 에디터.">
+<meta name="description" content="Free launcher and editor for Football Manager 27 on Mac.">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=1213e">
 </head>
-<body>
+<body class="en">
 <div class="wrap">
   <div class="top">
+    <a class="brand" href="index.html"><picture><source srcset="icon-light.png" media="(prefers-color-scheme: light)"><img width="256" height="256" src="icon.png" alt=""></picture>FMDugout</a>
     <nav class="nav">
-      <a href="index.html"><span class="ko">홈</span><span class="en">Home</span></a>
-      <a href="features.html"><span class="ko">런처 기능</span><span class="en">Features</span></a>
-      <a href="updates.html" class="on"><span class="ko">업데이트</span><span class="en">Updates</span></a>
-      <a href="contact.html"><span class="ko">문의</span><span class="en">Contact</span></a>
+      <a href="index.html"><span class="en">Home</span></a>
+      <a href="features.html"><span class="en">Features</span></a>
+      <a href="updates.html" class="on" aria-current="page"><span class="en">Updates</span></a>
+      <a href="contact.html"><span class="en">Contact</span></a>
     </nav>
-    <div class="lang"><button id="bko">한국어</button><button id="ben">English</button></div>
+    <div class="theme" role="group" aria-label="Theme"><button data-t="auto"><span class="en">Auto</span></button><button data-t="light"><span class="en">Light</span></button><button data-t="dark"><span class="en">Dark</span></button></div>
   </div>
 
-  <h1 class="page-title"><span class="ko">업데이트</span><span class="en">Updates</span></h1>
-  <p class="lead ko">전체 기록과 파일은 <a href="https://github.com/BE2GI99/FMDugout/releases">GitHub 릴리스</a>에 있습니다.</p>
+  <div class="page narrow">
+  <h1><span class="en">Updates</span></h1>
   <p class="lead en">The full history and files are on <a href="https://github.com/BE2GI99/FMDugout/releases">GitHub Releases</a>.</p>
 
+  </div>
+
+  <div class="narrow">
   <section>
-    <div class="entry">
+    <div>
+      <h3>0.10.3</h3>
+      <p class="date">2026-12-13</p>
+      <ul class="en">
+        <li>Added a universal search (⌘K) and a recent-profiles bar at the top.</li>
+        <li>Added appearance modes (Auto, Light, Dark) and cleaned up the player, staff and club screens.</li>
+        <li>Added game skin install and restore.</li>
+        <li>Added automatic save backup when starting the game and before the first change, with a limit on how many are kept.</li>
+        <li>The launcher can now install BepInEx from the zip you downloaded.</li>
+        <li>Added saved search filters, shortlists, attribute value locks and auto-clearing of complaints and requests.</li>
+        <li>Staff manager tendencies and preferred formations can now be edited.</li>
+        <li>Club budgets accept negative values. Added never-sack for your manager and reappointing sacked managers.</li>
+        <li>Reduced lag when advancing the date and shortened launcher loading.</li>
+        <li>Moving pitch-side adboards are removed when the frame drop option is on. Stand adboards show the FMDugout logo.</li>
+        <li>Security: removed developer-only functions from the shipped plugin, restricted the launcher-game connection file to your own account, and tightened zip file checks.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div>
       <h3>0.10.2</h3>
       <p class="date">2026-12-10</p>
-      <ul class="ko">
-        <li>게임 버전 27.2.0.2531741 패치에 맞춰 위치 값을 다시 찾아 지원합니다.</li>
-        <li>게임이 실행 중 가끔 튕기던 원인을 찾아 고쳤습니다. 게임 메모리를 보호하는 패치를 추가했습니다.</li>
-        <li>자동 기능을 새로 넣었습니다: PA 낮은 무소속 선수 자동 은퇴, 새 유소년 능력 바꾸기, 성장 가속·노화 늦추기.</li>
-        <li>선수·스탭에 일괄 편집을 넣었습니다. 여러 명을 한 번에 고치고, 랜덤 포텐도 됩니다.</li>
-        <li>선수·스탭 이름·별명·생년월일 바꾸기, 선수·스탭 사진과 구단·국가·리그 로고 바꾸기를 넣었습니다.</li>
-        <li>선수단 관리를 넣었습니다: 등번호(영구결번 보호 포함), 사기, 애착도, 전술 이해도, 출장 정지·불만·요청·약속 지우기, 홈그로운 만들기.</li>
-        <li>배포 파일의 보호(난독화)를 손봤습니다. 일부 화면에서 에디터가 연결되지 않던 문제를 고쳤습니다.</li>
-      </ul>
       <ul class="en">
         <li>Re-found and updated memory offsets for game version 27.2.0.2531741.</li>
         <li>Found and fixed a cause of the game occasionally crashing during play. Added a patch that protects game memory.</li>
@@ -50,14 +66,9 @@
   </section>
 
   <section>
-    <div class="entry">
+    <div>
       <h3>0.10.1</h3>
       <p class="date">2026-12-05</p>
-      <ul class="ko">
-        <li>첫 공개 버전입니다. 애플 실리콘 맥과 FM27 에픽 게임즈판용 비공식 런처 + 인게임 에디터입니다.</li>
-        <li>게임 버전 27.1.1.2511875에서 에디터를 지원합니다. 스팀판은 시험하지 못했습니다.</li>
-        <li>이적, 임대, 계약 파기, 스탭 이동, 시설 수정, 매치 엔진 교체를 지원합니다.</li>
-      </ul>
       <ul class="en">
         <li>First public release: an unofficial launcher and in-game editor for FM27 (Epic Games edition) on Apple Silicon Macs.</li>
         <li>The editor supports game version 27.1.1.2511875. The Steam edition is untested.</li>
@@ -66,12 +77,13 @@
     </div>
   </section>
 
+  </div>
+
   <footer>
-    <p class="small ko">FMDugout은 비공식 팬 도구이며 Sports Interactive, SEGA, Epic Games 및 Football Manager와 관련이 없습니다. 선수 사진, 로고, 페이스팩, 게임 파일은 포함하지 않으며 사용자의 컴퓨터에 설치된 것을 그대로 사용합니다. 모든 상표는 각 소유자의 것입니다. 사용 책임은 본인에게 있습니다.</p>
     <p class="small en">FMDugout is an unofficial fan tool and is not affiliated with Sports Interactive, SEGA, Epic Games or Football Manager. It includes no player photos, logos, facepacks or game files and uses what is installed on your own computer. All trademarks belong to their owners. Use at your own risk.</p>
     <p class="small"><a href="https://github.com/BE2GI99/FMDugout">GitHub</a> · <a href="https://ko-fi.com/fmdugout">Ko-fi</a></p>
   </footer>
 </div>
-<script src="site.js"></script>
+<script src="site.js?v=1213e"></script>
 </body>
 </html>

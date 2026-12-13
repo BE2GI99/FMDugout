@@ -1,15 +1,63 @@
 (function(){
-  var b=document.body, saved=null;
-  try{saved=localStorage.getItem('lang')}catch(e){}
-  var en = saved ? saved==='en' : !/^ko/i.test(navigator.language||'');
-  function set(e){
-    b.classList.toggle('en',e);
-    document.documentElement.lang=e?'en':'ko';
-    document.getElementById('ben').classList.toggle('on',e);
-    document.getElementById('bko').classList.toggle('on',!e);
-    try{localStorage.setItem('lang',e?'en':'ko')}catch(x){}
+  var d=document, root=d.documentElement;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+  var sources=d.querySelectorAll('source[media]');
+  sources.forEach(function(s){s.dataset.auto=s.media});
+  function setTheme(t){
+    if(t==='light'||t==='dark') root.dataset.theme=t; else {t='auto'; delete root.dataset.theme}
+    sources.forEach(function(s){s.media=t==='auto'?s.dataset.auto:(t==='light'?'all':'not all')});
+    d.querySelectorAll('.theme button').forEach(function(x){
+      var on=x.dataset.t===t; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on)});
+    put('theme',t);
   }
-  document.getElementById('bko').onclick=function(){set(false)};
-  document.getElementById('ben').onclick=function(){set(true)};
-  set(en);
+  d.querySelectorAll('.theme button').forEach(function(x){x.onclick=function(){setTheme(x.dataset.t)}});
+  setTheme(get('theme'));
+
+  var views=d.querySelectorAll('.views button'), panes=d.querySelectorAll('.show figure');
+  views.forEach(function(x){x.onclick=function(){
+    views.forEach(function(y){y.setAttribute('aria-pressed',y===x)});
+    panes.forEach(function(p){p.hidden=p.dataset.v!==x.dataset.v});
+  }});
+
+  var links=Array.prototype.slice.call(d.querySelectorAll('.side a'));
+  if(!links.length) return;
+  var targets=links.map(function(a){return d.getElementById(a.hash.slice(1))});
+  var still=matchMedia('(prefers-reduced-motion: reduce)'), frame=0, moving=false;
+  function mark(i){links.forEach(function(a,n){
+    a.classList.toggle('on',n===i);
+    if(n===i) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current')});
+    var nav=links[i].parentNode;
+    if(nav.scrollWidth>nav.clientWidth) nav.scrollLeft=links[i].offsetLeft-nav.clientWidth/2+links[i].offsetWidth/2;
+  }
+  function spy(){
+    if(moving) return;
+    var i=0;
+    targets.forEach(function(t,n){if(t.getBoundingClientRect().top<=140) i=n});
+    if(innerHeight+scrollY>=root.scrollHeight-4) i=targets.length-1;
+    mark(i);
+  }
+  function stop(){cancelAnimationFrame(frame); moving=false}
+  function go(t){
+    stop();
+    var from=scrollY, gap=parseFloat(getComputedStyle(t).scrollMarginTop)||0;
+    var to=Math.min(t.getBoundingClientRect().top+from-gap, root.scrollHeight-innerHeight);
+    if(still.matches){scrollTo(0,to); return}
+    var ms=Math.min(1100,450+Math.abs(to-from)*.18), t0=null;
+    moving=true;
+    frame=requestAnimationFrame(function step(now){
+      if(t0===null) t0=now;
+      var p=Math.min(1,(now-t0)/ms), e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+      scrollTo(0,from+(to-from)*e);
+      if(p<1) frame=requestAnimationFrame(step); else moving=false;
+    });
+  }
+  links.forEach(function(a,i){a.onclick=function(ev){
+    if(ev.metaKey||ev.ctrlKey||ev.shiftKey) return;
+    ev.preventDefault(); mark(i); go(targets[i]); history.replaceState(null,'',a.hash);
+  }});
+  ['wheel','touchstart','keydown'].forEach(function(n){addEventListener(n,stop,{passive:true})});
+  addEventListener('scroll',spy,{passive:true});
+  spy();
 })();
