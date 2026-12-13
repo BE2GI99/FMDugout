@@ -1,2 +1,2 @@
 # FMDugout
-Unofficial Mac launcher and in-game editor for FM27 (Epic Games edition)
+Unofficial Mac launcher with a built-in editor for FM27 (Epic Games edition)
