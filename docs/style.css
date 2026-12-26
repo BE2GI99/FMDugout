@@ -1,4 +1,4 @@
-/* 색은 런처와 같은 값. 방문자의 밝게·어둡게 설정을 따라간다 */
+/* Same colour values as the launcher. Follows the visitor's light/dark setting */
 :root{color-scheme:dark light;
   --bg:#111315;--panel:#18191b;--raised:#232527;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);
   --text:#e8eaec;--sub:#a2a8ae;--mute:#7b8187;--accent:#33c27d;--on-accent:#06180e}
@@ -34,7 +34,7 @@ h2{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:0 0 16px;display:
 h3{font-size:17px;font-weight:600;margin:0 0 4px}
 p{margin:0 0 12px;color:var(--sub)}
 .small{font-size:14px;color:var(--mute)}
-/* 명단표의 칸: 런처의 상단 바와 같은 표시 */
+/* Squad table cells: same markers as the launcher top bar */
 .mark{display:inline-block;min-width:56px;padding:0 8px;border:1px solid var(--line2);border-radius:4px;font-size:12px;font-weight:600;line-height:22px;text-align:center;color:var(--sub);letter-spacing:0}
 .hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:end;padding:56px 0 40px}
 .needs{margin:0;border-top:1px solid var(--line)}

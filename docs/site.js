@@ -3,8 +3,8 @@
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 
-  // 언어
-  // 직접 고른 값(lang2)만 기억한다. 없으면 브라우저 언어가 한국어일 때 한국어, 그 밖에는 영어
+  // Language
+  // Remember only an explicit choice (lang2). Otherwise Korean for Korean browsers, English for everyone else
   var saved=get('lang2');
   var langs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
   var isKo=/^ko/i.test(langs[0]||'');
@@ -19,7 +19,7 @@
   d.getElementById('ben').onclick=function(){setLang(true,true)};
   setLang(saved ? saved==='en' : !isKo);
 
-  // 화면 모드: 자동이면 기기 설정, 아니면 고른 값. 사진도 같이 바꾼다
+  // Display mode: follow the device setting on auto, otherwise the chosen value. Images switch too
   var sources=d.querySelectorAll('source[media]');
   sources.forEach(function(s){s.dataset.auto=s.media});
   function setTheme(t){
@@ -32,14 +32,14 @@
   d.querySelectorAll('.theme button').forEach(function(x){x.onclick=function(){setTheme(x.dataset.t)}});
   setTheme(get('theme'));
 
-  // 첫 화면: 표식을 누르면 그 화면을 보여준다
+  // Home: clicking a marker shows that screen
   var views=d.querySelectorAll('.views button'), panes=d.querySelectorAll('.show figure');
   views.forEach(function(x){x.onclick=function(){
     views.forEach(function(y){y.setAttribute('aria-pressed',y===x)});
     panes.forEach(function(p){p.hidden=p.dataset.v!==x.dataset.v});
   }});
 
-  // 왼쪽 목차: 누르면 흘러가듯 이동하고, 보고 있는 곳을 표시
+  // Side contents: smooth-scroll on click and mark the current section
   var links=Array.prototype.slice.call(d.querySelectorAll('.side a'));
   if(!links.length) return;
   var targets=links.map(function(a){return d.getElementById(a.hash.slice(1))});
